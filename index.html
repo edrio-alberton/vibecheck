@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeCheck ⚡ Testes Virais & Desafios</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #8b5cf6;
+      --accent2: #ec4899;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; padding: 16px;
+    }
+    header { text-align: center; max-width: 500px; margin-bottom: 16px; }
+    h1 {
+      font-size: 1.8rem; margin: 8px 0;
+      background: linear-gradient(90deg, #a78bfa, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .ad-slot {
+      width: 100%; max-width: 500px; min-height: 90px;
+      background: rgba(255,255,255,0.03); border: 1px dashed #334155;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      color: #475569; font-size: 0.75rem; margin: 14px 0; text-align: center; padding: 8px;
+    }
+    .tabs {
+      display: flex; gap: 8px; width: 100%; max-width: 500px; margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1; padding: 12px 8px; border: none; border-radius: 12px;
+      background: var(--card); color: var(--muted); font-weight: 700; cursor: pointer;
+      transition: 0.2s; font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+    }
+    .card {
+      width: 100%; max-width: 500px; background: var(--card);
+      border-radius: 16px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: none;
+    }
+    .card.active { display: block; }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 12px;
+    }
+    .btn-whats {
+      background: #22c55e; margin-top: 10px;
+    }
+    .option-btn {
+      width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0;
+      background: #0f172a; border: 1px solid #334155; color: var(--text);
+      border-radius: 10px; cursor: pointer; font-size: 0.95rem;
+    }
+    .option-btn:hover { border-color: var(--accent); }
+    #reflex-box {
+      height: 180px; border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; text-align: center; font-size: 1.2rem; font-weight: 800;
+      cursor: pointer; user-select: none; margin: 12px 0; padding: 16px;
+      background: #334155; transition: background 0.1s;
+    }
+    input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: white; margin: 8px 0; font-size: 1rem;
+    }
+    .result-box {
+      background: #0f172a; padding: 16px; border-radius: 12px;
+      margin-top: 14px; border-left: 4px solid var(--accent2); display: none;
+    }
+    footer { color: var(--muted); font-size: 0.8rem; margin: 24px 0; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚡ VibeCheck</h1>
+    <p class="subtitle">Testes rápidos para mandar no grupo e ver quem manda melhor</p>
+  </header>
+
+  <!-- ESPAÇO ANÚNCIO TOPO (Cole seu script de anúncio aqui) -->
+  <div class="ad-slot" id="ad-top">ESPAÇO PARA ANÚNCIO TOPO (AdSense / Adsterra / Monetag)</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('reflex', this)">⚡ Reflexo Pro</button>
+    <button class="tab-btn" onclick="openTab('vibe', this)">🧠 Qual sua Vibe?</button>
+    <button class="tab-btn" onclick="openTab('match', this)">💘 Match %</button>
+  </div>
+
+  <!-- JOGO 1: REFLEXO GAMER -->
+  <div id="reflex" class="card active">
+    <h2>Teste de Reflexo Gamer</h2>
+    <p style="color:var(--muted);font-size:0.9rem;">Toque na caixa assim que ela ficar <strong>VERDE</strong>. Será que você é mais rápido que um Pro Player?</p>
+    <div id="reflex-box" onclick="handleReflexClick()">Toque aqui para começar</div>
+    <div id="reflex-result" class="result-box"></div>
+  </div>
+
+  <!-- JOGO 2: QUIZ DE PERSONALIDADE -->
+  <div id="vibe" class="card">
+    <h2>Qual é a sua Vibe real no grupo?</h2>
+    <div id="quiz-area"></div>
+    <div id="quiz-result" class="result-box"></div>
+  </div>
+
+  <!-- JOGO 3: CALCULADORA DE COMPATIBILIDADE -->
+  <div id="match" class="card">
+    <h2>Calculadora de Sincronia</h2>
+    <p style="color:var(--muted);font-size:0.9rem;">Digite dois nomes (ou @) para calcular o nível de conexão.</p>
+    <input type="text" id="name1" placeholder="Primeiro nome ou @" />
+    <input type="text" id="name2" placeholder="Segundo nome ou @" />
+    <button class="btn" onclick="calcMatch()">Calcular Agora</button>
+    <div id="match-result" class="result-box"></div>
+  </div>
+
+  <!-- ESPAÇO ANÚNCIO RODAPÉ (Cole seu script de anúncio aqui) -->
+  <div class="ad-slot" id="ad-bottom">ESPAÇO PARA ANÚNCIO RODAPÉ (Banner 300x250 ou Responsivo)</div>
+
+  <footer>VibeCheck © 2026 — Entretenimento & Desafios</footer>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function shareWhats(text) {
+      const url = window.location.href;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+    }
+
+    // --- LÓGICA REFLEXO ---
+    let reflexState = 'idle', startTime = 0, timer = null;
+    const box = document.getElementById('reflex-box');
+    const rRes = document.getElementById('reflex-result');
+
+    function handleReflexClick() {
+      if (reflexState === 'idle' || reflexState === 'done') {
+        reflexState = 'waiting';
+        rRes.style.display = 'none';
+        box.style.background = '#ef4444';
+        box.innerText = 'Espere ficar VERDE...';
+        timer = setTimeout(() => {
+          reflexState = 'ready';
+          box.style.background = '#10b981';
+          box.innerText = 'CLIQUE AGORA!';
+          startTime = performance.now();
+        }, Math.floor(Math.random() * 2500) + 1200);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(timer);
+        reflexState = 'idle';
+        box.style.background = '#334155';
+        box.innerText = 'Queimou a largada! Toque para tentar de novo.';
+      } else if (reflexState === 'ready') {
+        const ms = Math.round(performance.now() - startTime);
+        reflexState = 'done';
+        box.style.background = '#334155';
+        box.innerText = `${ms} ms — Toque para jogar de novo`;
+        let rank = ms < 210 ? 'Nível Pro Player 🏆' : ms < 280 ? 'Reflexo Acima da Média 🔥' : 'Modo Tartaruga 🐢';
+        rRes.style.display = 'block';
+        rRes.innerHTML = `<strong>Resultado: ${ms} ms</strong> (${rank})<br>
+          <button class="btn btn-whats" onclick="shareWhats('Fiz ${ms}ms (${rank}) no Teste de Reflexo! Duvido você bater meu tempo:')">Desafiar no WhatsApp</button>`;
+      }
+    }
+
+    // --- LÓGICA QUIZ ---
+    const questions = [
+      { q: 'Sexta à noite, o que você prefere?', a: ['Jogar até madrugada 🎮', 'Sair sem rumo com amigos 🚀', 'Maratonar série quieto 🍿'] },
+      { q: 'No grupo do WhatsApp você é quem...', a: ['Manda meme e figurinha 24h 😂', 'Só visualiza e responde 3 dias depois 👀', 'Organiza os rolês e tretas 🔥'] },
+      { q: 'Se ganhar R$ 1.000 agora, você:', a: ['Gasta tudo em comida e jogo 🍕', 'Guarda escondido 💰', 'Compra algo que ninguém pediu 😎'] }
+    ];
+    let qIndex = 0, score = 0;
+    function renderQuiz() {
+      const area = document.getElementById('quiz-area');
+      const qRes = document.getElementById('quiz-result');
+      qRes.style.display = 'none';
+      if (qIndex < questions.length) {
+        const item = questions[qIndex];
+        area.innerHTML = `<p><strong>${qIndex + 1}/${questions.length}:</strong> ${item.q}</p>` +
+          item.a.map((opt, i) => `<button class="option-btn" onclick="answerQuiz(${i})">${opt}</button>`).join('');
+      } else {
+        area.innerHTML = `<button class="btn" onclick="resetQuiz()">Refazer Teste</button>`;
+        const vibes = [
+          { title: 'Caos Criativo ⚡', desc: 'Você movimenta qualquer ambiente e nunca deixa o tédio vencer.' },
+          { title: 'Estrategista Misterioso 🕶️', desc: 'Observa tudo em silêncio e sempre dá a melhor resposta na hora certa.' },
+          { title: 'Lenda do Rolê 👑', desc: 'Todo mundo quer você por perto quando o assunto é diversão.' }
+        ];
+        const chosen = vibes[score % vibes.length];
+        qRes.style.display = 'block';
+        qRes.innerHTML = `<strong>Seu resultado: ${chosen.title}</strong><p>${chosen.desc}</p>
+          <button class="btn btn-whats" onclick="shareWhats('Meu resultado no VibeCheck deu: ${chosen.title}! Faz o seu aqui:')">Mandar no Grupo</button>`;
+      }
+    }
+    function answerQuiz(i) { score += i; qIndex++; renderQuiz(); }
+    function resetQuiz() { qIndex = 0; score = 0; renderQuiz(); }
+    renderQuiz();
+
+    // --- LÓGICA MATCH ---
+    function calcMatch() {
+      const n1 = document.getElementById('name1').value.trim();
+      const n2 = document.getElementById('name2').value.trim();
+      const mRes = document.getElementById('match-result');
+      if (!n1 || !n2) return alert('Preencha os dois nomes!');
+      const combined = (n1.toLowerCase() + n2.toLowerCase()).split('').sort().join('');
+      let hash = 0;
+      for (let i = 0; i < combined.length; i++) hash = combined.charCodeAt(i) + ((hash << 5) - hash);
+      const pct = Math.abs(hash % 101);
+      mRes.style.display = 'block';
+      mRes.innerHTML = `<strong>${n1} + ${n2} = ${pct}% de sintonia!</strong>
+        <button class="btn btn-whats" onclick="shareWhats('Olha isso: ${n1} e ${n2} deram ${pct}% de sintonia! Testa o seu:')">Compartilhar Resultado</button>`;
+    }
+  </script>
+</body>
+</html>
